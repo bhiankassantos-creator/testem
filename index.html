@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fode cmg hoje?</title>
+<style>
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    background-color: #b30000; /* vermelho quente */
+    color: white;
+    font-family: 'Arial Black', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  #buttons {
+    display: flex;
+    gap: 40px;
+  }
+
+  button {
+    background-color: #ff1a1a;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    padding: 20px 50px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    position: relative;
+  }
+  button:hover {
+    background-color: #ff4d4d;
+  }
+
+  #nao {
+    position: absolute;
+  }
+
+  #final-message {
+    margin-top: 50px;
+    font-size: 2rem;
+    text-align: center;
+    display: none;
+  }
+
+  #emoji-fundo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    font-size: 15rem;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    display: none;
+    opacity: 0.3;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Fode cmg hoje?</h1>
+  <div id="buttons">
+    <button id="sim">Sim</button>
+    <button id="nao">Não</button>
+  </div>
+
+  <div id="final-message">Então pode ir jogar bola e prepara a pica.</div>
+  <div id="emoji-fundo">❤️‍🔥</div>
+
+<script>
+  const naoBtn = document.getElementById('nao');
+  const simBtn = document.getElementById('sim');
+  const finalMessage = document.getElementById('final-message');
+  const emojiFundo = document.getElementById('emoji-fundo');
+
+  // Movimento do botão NÃO quando o mouse passar perto
+  naoBtn.style.top = '0px';
+  naoBtn.style.left = '150px'; // posição inicial fixa para evitar conflito
+
+  document.addEventListener('mousemove', (e) => {
+    const rect = naoBtn.getBoundingClientRect();
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    // Distância entre mouse e centro do botão NÃO
+    const btnCenterX = rect.left + rect.width / 2;
+    const btnCenterY = rect.top + rect.height / 2;
+
+    const distX = mouseX - btnCenterX;
+    const distY = mouseY - btnCenterY;
+    const distance = Math.sqrt(distX * distX + distY * distY);
+
+    // Se o mouse estiver perto (distância < 150px), move o botão para um lugar aleatório na tela
+    if (distance < 150) {
+      const maxX = window.innerWidth - rect.width;
+      const maxY = window.innerHeight - rect.height;
+
+      // Posições aleatórias
+      let newX = Math.random() * maxX;
+      let newY = Math.random() * maxY;
+
+      naoBtn.style.left = `${newX}px`;
+      naoBtn.style.top = `${newY}px`;
+    }
+  });
+
+  simBtn.addEventListener('click', () => {
+    // Esconde a pergunta e botões
+    simBtn.style.display = 'none';
+    naoBtn.style.display = 'none';
+    document.querySelector('h1').style.display = 'none';
+
+    // Mostra o emoji de fogo e a mensagem
+    emojiFundo.style.display = 'block';
+    finalMessage.style.display = 'block';
+
+    // Muda fundo para mais vermelho escuro
+    document.body.style.backgroundColor = '#800000';
+  });
+
+</script>
+</body>
+</html>
